@@ -1,0 +1,11 @@
+# Machine-local paths, downloaded models, user examples and training records
+/app/paths.json
+/data/*
+!/data/reference.json
+/logs/
+/models/
+/runtime/
+/runs/
+__pycache__/
+*.pyc
+.env
