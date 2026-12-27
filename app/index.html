@@ -1,0 +1,295 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>LipiArc Lab · 3004</title>
+<style>
+*{box-sizing:border-box}body{background:#061018;color:#e3f3fa;font:15px system-ui;margin:3vw auto;padding:0 3vw;max-width:1540px}header,footer,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{margin-bottom:24px}h1{font-size:24px;margin:0;letter-spacing:-1px}b,output{color:#5cede2}small,button,output{font:13px monospace}small,p{color:#aec4d3;line-height:1.6}output{margin-left:auto}article,.cell{background:#0c1b28;border:1px solid #223947;border-radius:13px;padding:18px;min-width:0}main{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:16px 0}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.cell div{font:24px monospace;margin-top:9px}canvas{width:100%;height:280px;display:block}#scan{height:410px;touch-action:none;cursor:crosshair;background:radial-gradient(ellipse,#113143,transparent 70%)}button{background:#132b3b;border:1px solid #365466;color:#def;padding:9px;border-radius:7px;cursor:pointer}input{accent-color:#5cede2;flex:1}#msg{background:#102938;padding:13px;border-radius:9px;line-height:1.5;margin:14px 0}#timeline{width:100%;margin-bottom:15px}#detail{margin-top:12px;height:90px}h3{margin:0 0 8px}em{font-style:normal;color:#ffb184}footer{margin-top:14px}@media(max-width:860px){main{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.cell div{font-size:20px}}
+</style>
+<style>
+body{padding:0 2.5vw 28px;max-width:1760px;margin:0 auto;background:radial-gradient(ellipse at 19% 25%,#0c2034,#040c15 64%);color:#eff8ff;font:14px system-ui;--edge:#213648;--cyan:#63f8e1}
+header{padding:18px 0;margin-bottom:14px;border-bottom:1px solid var(--edge)}
+header h1{letter-spacing:-1.1px;font-weight:620}header svg{width:37px}
+header output{border:1px solid #20524f;background:#0d272a;border-radius:20px;padding:8px 15px}
+small{font:12px/1.55 ui-monospace,Consolas,monospace;color:#a3bdce}
+h3{font-size:18px;letter-spacing:-.45px;font-weight:600;margin:0}article,.cell{background:#0a1623;border-color:var(--edge);border-radius:14px}
+.cell{padding:14px 20px}.cell div{font:500 26px system-ui;letter-spacing:-.8px;margin-top:4px}.cell:nth-child(3) div,.cell:nth-child(5) div{color:#ffb18c}.cell:nth-child(2) div,.cell:nth-child(4) div{color:var(--cyan)}
+main{grid-template-columns:minmax(0,1.54fr) minmax(375px,1fr);gap:15px}
+#viewer{display:flex;flex-direction:column;padding:0;background:radial-gradient(ellipse at 50% 52%,#0e2339,#060f1d 75%);overflow:hidden}
+#viewer .row{gap:9px}.pad{padding:14px 18px}.pad.top{border-bottom:1px solid var(--edge)}#layer{display:block;margin-top:5px}
+#scan{height:clamp(415px,51vh,720px);flex:1;min-height:395px;background:transparent}
+button{cursor:pointer;background:#0e2233;border:1px solid #294154;color:#cee2f1;padding:8px 11px;font:12px system-ui;border-radius:8px}
+button:hover,button.on{border-color:#59dfd4;color:#6af7e1;background:#103038}
+#live{background:var(--cyan);color:#072723;border-color:transparent;font-weight:650}
+#viewer .controls{border-top:1px solid var(--edge)}label{font:12px monospace;color:#abc2d4;display:flex;gap:8px;align-items:center;flex:1}input{min-width:55px}#viewer .buttons{margin:12px 0 8px}
+#loss{height:clamp(165px,21vh,340px)}#detail{height:100px}
+#msg{font-size:14px;background:#102337;border:1px solid #1e394d;color:#d3e6ee}
+#best{display:block;margin-bottom:20px}
+#side .row{padding-top:14px;border-top:1px solid var(--edge)}
+footer{padding:14px 18px;background:#0b1c2b;border:1px solid var(--edge);border-radius:12px}
+#side h3{margin-bottom:10px}
+#viewer.full{position:fixed;inset:0;z-index:3;border-radius:0}#viewer.full #scan{height:0;min-height:100px}
+body:has(.full){overflow:hidden}
+@media(max-width:940px){main{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}.cell div{font-size:20px}.cell{padding:9px}.row{gap:5px}header{gap:7px}#name{order:4;width:100%}#scan{min-height:275px}.pad{padding:10px}.cell small{font-size:10px}}
+</style>
+<style>
+body{margin:0 auto;max-width:1820px;color:#eff8fc;background:linear-gradient(140deg,#0b1b2a,#040b14 55%);padding:0 2.6vw 30px;font-size:14px;min-height:100vh}button,a,select,input,textarea{font:inherit}button,a.btn,select{font-size:13px;padding:9px 14px;text-decoration:none;background:#102336;border-radius:9px;border:1px solid #2c465f;color:#e7f5ff;cursor:pointer}button:hover:enabled,a.btn:hover,select:hover{border-color:#5ee7dc;color:#b4fff5}button:disabled{opacity:.44;cursor:default}button[hidden],[hidden]{display:none!important}button.main{border:1px solid var(--cyan);background:var(--cyan);color:#052a30;font-weight:700}button.main:hover:enabled{background:#a1ffee;color:#06222b}button.stop{color:#ffb99b;border-color:#773f36;background:#2b1a1a}button.power{font-weight:600;border-color:#47687d}button.power.on{background:#173343;border-color:#35746f;color:#79f8df}.tiny{font:11px monospace;letter-spacing:1.3px;text-transform:uppercase;color:#84a4b9}header{padding:17px 0;gap:13px}header h1{margin-right:16px}header .dot{font:12px system-ui;color:#9eb5c9}.dot:before{content:'●';color:#d8a065;font-size:12px;margin-right:5px}.dot.ok:before{color:#5becbc}.spacer{margin-left:auto}#top{padding:15px 19px;margin-bottom:14px;border:1px solid #294459;background:#0c1e2e;border-radius:14px}#top .row{gap:9px}#top p{margin:10px 0 1px;color:#c2d7e7;max-width:1060px}.badge{padding:5px 9px;color:#6deed7;background:#0c3535;border-radius:6px;font:12px monospace}#bar{height:3px;background:#1d3444;margin:14px 0 0;border-radius:4px;overflow:hidden}#fill{background:#5ee9d7;height:100%;width:0;transition:width .3s}#notice{border-left:3px solid #f09c73;padding:9px 12px;background:#35241e;color:#ffe0c8;margin:10px 0}#mode{font-weight:650}#viewer .controls{padding:11px 17px}#viewer .buttons{margin:10px 0 5px}#viewer button{padding:8px 12px}#scan{min-height:315px;height:clamp(375px,45vh,700px);contain:size;background:radial-gradient(ellipse,#10274388,#030e1c55 70%)}#viewer{background:radial-gradient(ellipse,#0a1d35,#050d19 80%)}#viewer.full{z-index:9}#metrics .cell{padding:10px 18px}#scan{flex:1 1 auto}#viewer.full #scan{flex:1 1 0px}#metrics .cell div{font-size:23px}.pad.top{padding:12px 18px}#loss{height:clamp(135px,18vh,325px)}#detail{height:78px}#msg{padding:10px;margin:9px 0}#best{margin-bottom:13px}footer{padding:10px 15px}p{line-height:1.55}#answer{white-space:pre-wrap;overflow-wrap:anywhere;color:#eefeff}dialog{width:min(840px,95vw);max-height:88vh;overflow:auto;color:#e3f3ff;background:#0c1b2b;border:1px solid #33516e;border-radius:14px;padding:22px}dialog::backdrop{background:#000b}dialog h2{margin:0}dialog p{color:#c2d7e7}.pair{display:grid;grid-template-columns:1fr 1fr 125px 40px;gap:8px;align-items:center;margin:9px 0}textarea{background:#071524;color:#fff;border:1px solid #2c465f;border-radius:8px;padding:9px;resize:vertical;height:84px;width:100%;font-size:14px}dialog .foot{background:#0c1b2b;position:sticky;bottom:-23px;padding:15px 0}#editMsg{color:#ffae8c;max-width:350px}.offline{opacity:.65}#intro{padding:10px 0 2px}#intro b{font-size:15px}#intro li{margin-bottom:12px;line-height:1.5}details{margin:10px 0;color:#b4c9d8}summary{cursor:pointer}.sub{font-size:12px;color:#a1bbce}#top #tag{margin-left:auto}#side{display:flex;flex-direction:column}#side #footnote{margin-top:auto}#viewlegend{font-size:11px}#powerOff{margin-top:42px;padding:30px}
+@media(max-width:1000px){#metrics .cell div{font-size:18px}#metrics .cell{padding:9px}header .spacer{display:none}#top #tag{margin-left:0}#top .row{gap:7px}.pair{grid-template-columns:1fr 1fr}.pair textarea{grid-column:1/-1}#mode{max-width:100%}footer input{flex-basis:100%}#scan{height:335px;min-height:300px}}
+</style>
+<header><svg viewBox="0 0 42 42" fill="none" stroke="#63f8e1" stroke-width="3.2" stroke-linecap="round"><path d="M8 7v27h26M15 26a12 12 0 0 1 19 0M15 17a19 19 0 0 1 19 0"/><circle cx="25" cy="26" r="2" fill="#63f8e1" stroke="none"/></svg><h1>LipiArc <span style="font-weight:400;color:#9dbed4">Lab</span></h1><span class=tiny>TRAINING ONLY</span><span class=spacer></span><button id=help>Guide</button><button class=power id=power>⏻ Power</button><button id=exit>Exit</button></header>
+<div hidden id=notice role=alert></div>
+<article hidden id=powerOff><h2 id=offtitle>Lab is off</h2><p id=offtext>Use Power on to start again. Existing apps opened outside this lab stay open.</p></article>
+<div id=dashboard>
+<div id=top><div class=row>
+<select id=mode aria-label="Model"><option value=qwen>Qwen3-1.7B · Gujlish</option><option value=demo>Practice · Small network</option></select>
+<button id=examples>Review examples</button><button id=begin class=main disabled>Getting ready…</button>
+<button id=pause disabled>Pause</button><button id=stop class=stop disabled>■ Stop</button>
+<span class=badge id=tag>Connecting</span><button id=runs>Runs</button></div>
+<p id=message role=status>Checking your local setup…</p>
+<div id=bar><div id=fill></div></div></div>
+<div class=metrics id=metrics></div>
+<main><article id=viewer><div class="pad top"><div class=row><h3>Neural volume</h3><output id=unit></output><button id=expand>Expand</button></div><small id=layer></small></div><canvas id=scan aria-label="3D activation view"></canvas>
+<div class="pad controls"><div class=row><label>Depth<input type=range id=depth value=100></label><label>Particles<input type=range id=density min=0 max=100 value=92></label></div>
+<div class="row buttons"><button id=spin class=on>Orbit</button><button id=flow class=on>Flow</button><button id=focus>Focus</button><button id=reset>Recenter</button><small style="margin-left:auto"><b>● Positive</b>　<em>● Negative</em></small></div><small>Drag to rotate · Scroll to zoom · Click a unit to inspect</small></div></article>
+<article id=side><h3>Learning curve</h3><small><b>━ Training loss</b>　<em>━ Validation loss</em>　↓ Lower is better</small><canvas id=loss></canvas><div id=msg></div><small id=best></small><div class=row><strong>Unit activity</strong><output id=act></output></div><canvas id=detail></canvas>
+<small>Bright dots show measured activations for one fixed input. The brain outline and moving particles are illustrative.</small></article></main>
+<footer><button id=live>Follow live</button><button id=play>▶ Replay</button><input id=seek aria-label="Recorded sample" type=range min=0 max=0 value=0><output id=position></output></footer>
+<section id=sample hidden><h3>Latest adapter · short preview</h3><p id=answer></p></section>
+<p id=extra></p><details><summary>Files and connection help</summary><p>Start-Lab.cmd opens this dashboard on port 3004. Start-Chat.cmd opens Ollama and Open WebUI on port 3001. Run both files when you need both. Powering off this lab leaves chat alone.</p><button id=folder>Open lab folder</button> <button id=find-librewolf>Locate LibreWolf</button></details>
+</div>
+<dialog id=guide><div class=row><h2>Start here</h2><button class=spacer onclick="this.closest('dialog').close()">Close</button></div>
+<ol><li><p><b>Check the display.</b> The initial charts replay a measured Qwen example from the development computer. Choose Practice and press Start practice. It runs locally for about 46 seconds. The artificial classification task uses no language model. Try Orbit, Focus and the particle slider.</p></li>
+<li><p><b>Prepare Qwen3-1.7B.</b> Select Gujlish. Install tools if requested, then download the verified base checkpoint once from Hugging Face. Keep 6 GB of disk space free. Leave this window open while preparing.</p></li>
+<li><p><b>Review the examples.</b> The 10 starter pairs are synthetic. Correct the phrasing and keep related examples together. Training examples teach the model. Validation examples check it. Never put personal information into practice pairs.</p></li>
+<li><p><b>Start training.</b> The lab freezes the base, trains a small LoRA adapter on the CPU for one pass and saves each update locally. It checks the first two training pairs and all validation pairs after each update. Pause and Stop take effect at a safe point. A fresh run starts from the base again.</p></li>
+<li><p><b>Check the orange line.</b> A sustained drop on held-out messages is encouraging. Token accuracy measures predicted answer tokens with earlier correct tokens supplied. Two validation examples cannot establish general language skill. Runs contains the saved adapters. The lab does not switch your Open WebUI chat model.</p></li></ol>
+<p>Power off stops this lab’s current task. The small control panel stays available for Power on. Exit closes the controller. Neither action closes your browser or stops servers opened separately.</p>
+</dialog>
+<dialog id=editor><div class=row><h2>Gujlish training examples</h2><button class=spacer id=cancel>Close</button></div><p>Question on the left, suggested reply on the right. Edit the synthetic examples before you train. Reserve 1–8 distinct questions for validation and keep at least 2 for training. Maximum 40 pairs.</p>
+<div id=pairs></div><div class="row foot"><button id=add>+ Add pair</button><span id=editMsg></span><button class="main spacer" id=save>Save examples</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),fmt=v=>v==null?'—':v.toFixed(4),pc=v=>v==null?'—':(100*v).toFixed(1)+'%';
+let rows=[],idx=0,unit=0,follow=true,orbit=true,angle=.68,tilt=-.64,drag,points=[],data,held;
+function context(id){let c=$(id),w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=w*d;c.height=h*d}let g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return [g,w,h]}
+function plot(id,sets){
+ let [g,w,h]=context(id),lo=Math.min(0,...sets.flat()),hi=Math.max(.001,...sets.flat()),x=i=>8+i*(w-66)/Math.max(1,rows.length-1),y=v=>12+(hi-v)*(h-25)/(hi-lo);
+ g.font='11px monospace';for(let i=0;i<5;i++){let v=lo+(hi-lo)*i/4;g.fillStyle='#244156';g.fillRect(6,y(v),w-60,1);g.fillStyle='#acc4d1';g.fillText(v.toFixed(2),w-46,y(v)+3)}
+ g.fillStyle='#91b2c9';g.fillRect(x(idx),5,1,h-10);
+ sets.forEach((s,j)=>{g.strokeStyle=g.fillStyle=j?'#ffb184':'#5cede2';g.lineWidth=2;g.beginPath();s.forEach((v,i)=>g.lineTo(x(i),y(v)));g.stroke();g.beginPath();g.arc(x(idx),y(s[idx]),4,0,7);g.fill()})
+}
+function update(){
+ if(!rows.length)return;let r=rows[idx],prev=rows[Math.max(0,idx-15)];
+ $('metrics').innerHTML=[['Step',r.step],['Train loss',fmt(r.train)],['Validation loss',fmt(r.val)],[data.task==='qwen'?'Train token accuracy':'Train accuracy',pc(r.ta)],[data.task==='qwen'?'Validation token accuracy':'Validation accuracy',pc(r.va)]].map(([k,v])=>'<div class=cell><small>'+k+'</small><div>'+v+'</div></div>').join('');
+ $('seek').max=rows.length-1;$('seek').value=idx;$('position').textContent=(follow?'Latest':'Replay')+' · step '+r.step;
+ $('unit').textContent='U'+unit+' / '+r.units.length;$('act').textContent='U'+unit+'   '+fmt(r.units[unit]);
+ $('msg').textContent=idx<5?'Collecting measurements. Watch the orange line on examples withheld from training.':(r.val<prev.val?'Validation loss fell':r.val>prev.val?'Validation loss rose':'Validation loss was flat')+' since step '+prev.step+'. '+(r.train<prev.train&&r.val>prev.val?'Training loss fell at the same time. If this persists, check for overfitting.':'Look for a sustained trend across steps.');
+ $('best').textContent='Best validation loss so far in run  '+fmt(data.best[1])+'  ·  step '+data.best[0];
+ $('extra').textContent='Sampled weight tensor   /   Gradient RMS '+fmt(r.grad)+'   ·   Weight change RMS '+fmt(r.delta)+'   ·   Elapsed '+r.seconds.toFixed(1)+' s';
+ plot('loss',[rows.map(r=>r.train),rows.map(r=>r.val)]);plot('detail',[rows.map(r=>r.units[unit])]);draw()
+}
+const tau=Math.PI*2,pi=Math.PI,{sin,cos,abs,pow}=Math;
+let seed=732,random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+const make=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const clouds=[],tracks=[],markers=[],stars=make(235,()=>[random(),random(),random()*2,random()*tau]);
+function brain(u,v,side,scale=1){
+ let x=cos(v)*cos(u),y=sin(v),z=cos(v)*sin(u);
+ let phase=12*x+4*sin(y*3+z*2)+sin(z*9-y*3)+side*.45;
+ let grooves=.046*cos(phase)+.032*sin(15*y+3*x+2*cos(phase*.5))+ .021*sin(21*z+8*x+4*y);
+ let f=scale*(1+grooves), a=x*f,b=y*f,c=z*f;
+ let U=side*(.036+.54*(1+a))*(1-.12*b-.09*z*z);
+ let V=b*.99+.13*c+.055*sin(4*c)+.13*a*Math.max(0,b);
+ let Z=c*(1.36-.1*b)+.09*a;
+ return [U,V,Z]
+}
+for(let i=0;i<32000;i++){
+ let side=i%2?1:-1,u=random()*tau,v=Math.asin(random()*2-1);
+ let p=brain(u,v,side,.971+.038*random());p.push(.43+random()**3*1.28,random(),i%13===1);clouds.push(p)
+}
+for(let i=0;i<206;i++){
+ let u=random()*tau,v=Math.asin(random()*2-1),len=.5+random()*1.7,rot=random()*tau;
+ tracks.push(make(46,j=>{let t=(j/45-.5)*len;return brain(u+t*cos(rot)+.07*sin(7*t+v*4),v+t*sin(rot)*.8+.08*cos(t*8+u*2),i%2?1:-1,1.008)}))
+}
+for(let i=0;i<192;i++){
+ let p;for(let j=0;j<30;j++){
+ p=brain(random()*tau,Math.asin(2*random()-1),i%2?1:-1,.48+.49*random());
+ if(!markers.some(q=>(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2<.063))break}
+ markers.push(p)
+}
+let zoom=1,fx=true,hover=-1,slice=100,iso=false,clock=0,playing=false;
+const cyan='#58fce1',gold='#ff9567',ice='#8bc9ff';
+function draw(){
+ if(gone||info?.power==='off')return;
+ let [g,w,h]=context('scan'),r=rows[idx]||{units:[],step:'—'},s=Math.min(w/3.52,h/2.96)*zoom;
+ let ca=cos(angle),sa=sin(angle),ct=cos(tilt),st=sin(tilt),cx=w/2,cy=h*.5;
+ function proj(p){
+ let x=p[0]*ca+p[2]*sa,z=p[2]*ca-p[0]*sa,y=p[1]*ct-z*st;z=z*ct+p[1]*st;let d=7/(7-z);
+ return {x:cx+x*s*d,y:cy+y*s*d,z,d}}
+ let limit=+($('depth').value)*.032-1.6,visible=p=>p.z<=limit;
+ function line(ax,ay,bx,by){g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke()}
+ function ring(x,y,r){g.beginPath();g.arc(x,y,r,0,tau);g.stroke()}
+ function dot(x,y,r){g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+ function glow(x,y,r,c,strength){g.globalAlpha=strength;let grad=g.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,c);grad.addColorStop(.26,c+'66');grad.addColorStop(1,c+'00');g.fillStyle=grad;g.fillRect(x-r,y-r,r*2,r*2)}
+ g.strokeStyle='#1a3345';g.lineWidth=.6;g.globalAlpha=.52;
+ for(let a=cx%42;a<w;a+=42)line(a,0,a,h);
+ for(let a=cy%42;a<h;a+=42)line(0,a,w,a);
+ let radius=Math.min(h*.444,w*.42);
+ g.strokeStyle='#406476';g.globalAlpha=.47;g.setLineDash([2,5]);ring(cx,cy,radius);g.setLineDash([]);
+ for(let j=0;j<120;j++){
+ let a=tau*j/120,rr=radius+(j%10===0?10:3);line(cx+cos(a)*radius,cy+sin(a)*radius,cx+cos(a)*rr,cy+sin(a)*rr)}
+ g.fillStyle='#9fd4f3';
+ if(fx)for(let p of stars){g.globalAlpha=.23+.17*sin(p[3]+clock);g.fillRect(p[0]*w+3*sin(clock*.2+p[3]),p[1]*h,p[2],p[2])}
+ g.globalCompositeOperation='lighter';
+ let density=+$('density').value;
+ if(density){
+ let n=320*density;
+ for(let j=0;j<n;j++){let p=clouds[j],q=proj(p);if(!visible(q))continue;
+ let a=p[3]*q.d;
+ g.fillStyle=p[5]?'#bfefff':p[0]<0?'#599eff':'#54c4fc';
+ g.globalAlpha=Math.min(.84,(.19+.51*p[4])*(.88+.32*q.z))*(iso?.28:1);
+ g.fillRect(q.x,q.y,a,a)}
+ g.lineWidth=.64;
+ for(let i=0;i<tracks.length*density/100;i++){
+ let P=tracks[i],active=false;g.strokeStyle=i%3?'#4797dc':'#8bdcff';g.beginPath();g.globalAlpha=(iso?.08:.31);
+ for(let p of P){let q=proj(p);if(!visible(q)){active=false;continue}if(!active)g.moveTo(q.x,q.y);else g.lineTo(q.x,q.y);active=true}g.stroke();
+ if(fx&&i%3!==0){let f=(i*.287+clock*(.12+i%5*.025))%1;
+ for(let j=0;j<8;j++){let pos=f*44-j*.64;if(pos<0)continue;let a=Math.floor(pos),b=pos-a,m=proj(P[a]),o=proj(P[a+1]);if(!visible(m)||!visible(o))continue;g.globalAlpha=(1-j/8)*.63*sin(f*pi);g.fillStyle='#94ddff';dot(m.x+(o.x-m.x)*b,m.y+(o.y-m.y)*b,1.22-j*.07)}}
+ }}
+ let all=r.units.map((a,i)=>({...proj(markers[i]),i,a}));
+ points=all.filter(visible).sort((a,b)=>a.z-b.z);
+ let highlight=hover<0?unit:hover;
+ for(let p of points){
+ let col=p.a<0?gold:p.a>0?cyan:'#9daab8',v=Math.tanh(abs(p.a)*2.5),size=(1.85+v*3.8)*p.d;
+ let alpha=(iso&&p.i!==highlight?.16:1)*Math.min(1,(.85+p.z*.12)*(.56+.53*v));
+ glow(p.x,p.y,size*5.1,col,alpha*.64);
+ g.globalAlpha=alpha;g.fillStyle=col;dot(p.x,p.y,size);
+ g.fillStyle='#f1ffff';dot(p.x,p.y,size*.52);
+ if(fx&&density&&p.i%3===0){
+ g.fillStyle=col;for(let j=0;j<5;j++){let a=p.i*7+j*1.25+clock*(.32+v*1.1),d=size*(2.1+sin(a*3)*.8);g.globalAlpha=alpha*.66;dot(p.x+cos(a)*d,p.y+sin(a)*d,.72)}
+ }}
+ g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ let q=all[highlight];if(q&&visible(q)&&q.x>0&&q.x<w&&q.y>0&&q.y<h){
+ g.strokeStyle='#dcfaff';g.lineWidth=1.3;ring(q.x,q.y,10);g.strokeStyle='#a4d9ec99';ring(q.x,q.y,14);
+ let x=Math.min(w-134,Math.max(8,q.x+(q.x>w*.6?-172:40))),y=Math.max(34,Math.min(h-62,q.y-58));
+ line(q.x,q.y-10,x+62,y+14);g.fillStyle='#071521f5';g.fillRect(x,y,125,29);g.strokeRect(x,y,125,29);g.fillStyle='#eefaff';g.font='12px monospace';g.fillText('U'+highlight+'  '+fmt(q.a),x+10,y+19);
+ }
+ g.fillStyle='#88acbf';g.font='11px monospace';g.fillText('3D   /   '+(!rows.length?'PREVIEW':!follow?'REPLAY':info?.active?'STREAM':'RECORDED'),16,25);g.fillText(points.length+' UNITS',16,h-16);
+ g.textAlign='right';g.fillText(Math.round(zoom*100)+'%',w-16,25);g.fillText('STEP '+r.step,w-16,h-16);g.textAlign='left';
+ g.strokeStyle='#7dc6dd';g.lineWidth=1.2;
+ for(let x of [6,w-6])for(let y of [6,h-6]){line(x,y,x+(x===6?15:-15),y);line(x,y,x,y+(y===6?15:-15))}
+}
+let info,operation=false,connected=false,gone=false,lockPoll=false,runKey=null,seen=-1,refreshAt=0;
+const token='@LOCAL_NONCE@';
+const notice=msg=>{$('notice').hidden=!msg;$('notice').textContent=msg};
+const display=(id,on)=>$(id).hidden=!on;
+function controls(){
+ if(gone)return;let d=info;if(!d)return;
+ let on=d.power==='on',busy=d.power==='stopping',train=['demo','qwen'].includes(d.task),q=$('mode').value==='qwen';
+
+ $('power').textContent=busy?'Stopping…':on?'⏻ Power off':'⏻ Power on';
+ $('power').classList.toggle('on',on);
+ $('power').disabled=$('exit').disabled=busy||operation||!connected;
+ display('dashboard',on);display('powerOff',!on);
+ $('offtitle').textContent=busy?'Stopping lab services…':'Lab is off';
+ $('mode').disabled=d.active||operation;
+ $('examples').disabled=d.active||operation;
+ display('examples',q);
+ let cmd=!d.deps?'setup':q?(d.model?'qwen':'download'):'demo';
+ $('begin').dataset.action=cmd;
+ $('begin').textContent=({setup:'Set up tools',download:'↓ Get model · 4.08 GB',qwen:'▶ Start training',demo:'▶ Start practice'})[cmd];
+ $('begin').disabled=!connected||operation||d.active;
+ $('pause').disabled=!connected||!d.active||!train||operation||d.status==='Stopping';
+ $('pause').textContent=d.paused?'Resume':'Pause';
+ $('stop').disabled=!connected||!d.active||operation||d.status==='Stopping';
+ $('tag').textContent=d.status;
+ let next={demo:'Fast offline demo. Watch the small model learn for 300 steps.',qwen:'Review the starter pairs. Start training runs one pass on CPU and saves a separate adapter.',download:'Download once from Hugging Face. You can also select Practice to try the lab without a model.',setup:'The local Python packages are missing. Set up tools once with internet access.'};
+ $('message').textContent=d.active||d.status==='Error'?d.message:(d.run?d.message+'  ':'')+next[cmd];
+ let n=d.rows.length,progress=d.limit?(n?100*d.rows[n-1].step/d.limit:0):(d.status==='Ready'?100:parseFloat((d.message.match(/([\d.]+)%/)||[])[1]||0));
+ $('fill').style.width=progress+'%';
+ if(!d.active&&d.run==='reference'&&!q)$('message').textContent='Recorded Qwen test shown below. Press Start practice to switch to the small live demo.';display('sample',!!d.result);$('answer').textContent=d.result;
+}
+function idle(){
+ $('metrics').innerHTML=['Step','Train loss','Validation loss','Train accuracy','Validation accuracy'].map(k=>'<div class=cell><small>'+k+'</small><div>—</div></div>').join('');
+ $('layer').textContent='Particle preview · waiting for real measurements';$('unit').textContent='Standby';
+ $('act').textContent='Select a bright unit during training';$('best').textContent='';$('extra').textContent='';
+ $('msg').textContent='The orange line shows loss on unseen examples. A decrease is encouraging. The animated particles alone do not show learning.';
+ $('position').textContent='Ready';$('seek').value=0;context('loss');context('detail');draw();
+}
+async function poll(){
+ if(gone||lockPoll)return;
+ lockPoll=true;
+ try{
+ let d=await (await fetch('/live',{cache:'no-store'})).json();if(gone)return;
+ if(!connected)notice('');
+ connected=true;info=d;controls();
+ if(runKey!==d.run){if(d.active&&['qwen','demo'].includes(d.task))$('mode').value=d.task;runKey=d.run;idx=0;follow=true;hover=-1;seen=-1;unit=0;setPlay(false)}
+ if(seen!==d.rows.length){
+ seen=d.rows.length;data=d;rows=d.rows;
+ if(rows.length){
+ idx=follow?rows.length-1:Math.max(0,rows.findIndex(r=>r.step>=held));
+ unit=Math.min(unit,rows[idx].units.length-1);
+ $('layer').textContent=d.run==='reference'?'Recorded Qwen3-1.7B test · 128 units · CPU':d.task==='qwen'?'Qwen3-1.7B · 128 gated units in final layer · CPU':'Practice · 128 hidden units · CPU';
+ update()}else idle();
+ for(let id of ['live','seek','play'])$(id).disabled=seen<2;
+ }
+ }catch(e){connected=false;notice('Controller disconnected. Use Start-Lab.cmd to reopen the lab.');controls()}
+ finally{lockPoll=false}
+}
+async function action(cmd,fields={}){
+ if(operation||gone)return false;operation=true;notice('');controls();
+ try{
+ let r=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json','X-Lab':token},body:JSON.stringify({cmd,...fields})});
+ if(!r.ok){let d=await r.json().catch(()=>({}));throw Error(d.error||'Refresh this page and try again.')}
+ if(cmd==='exit'){gone=true;$('dashboard').hidden=true;$('powerOff').hidden=false;$('offtitle').textContent='Closing LipiArc Lab…';$('offtext').textContent='You can close this tab. Reopen with Start-Lab.cmd.';document.querySelector('header').hidden=true}
+ return true
+ }catch(e){notice(e.message);$('editMsg').textContent=e.message;return false}
+ finally{operation=false;if(!gone)await poll()}
+}
+$('power').onclick=()=>{if(info.power==='off')action('on');else if(confirm('Power off the training lab and stop the current task? Chat stays open.'))action('off')};
+$('exit').onclick=()=>{if(confirm('Exit LipiArc Lab and stop any current run? Chat stays open.'))action('exit')};
+$('mode').onchange=controls;
+$('begin').onclick=()=>{
+ controls();let cmd=$('begin').dataset.action;
+ if(cmd==='download'&&!confirm('Download the official Qwen3-1.7B files into LipiArc/models now? About 4.08 GB. No account needed.'))return;
+ if(cmd==='setup'&&!confirm('Install CPU PyTorch and Transformers in a private environment inside this folder? Internet required.'))return;
+ if(cmd==='qwen'&&!confirm('Start a CPU training run using your saved examples? This can take several minutes or longer. Your original model stays unchanged.'))return;
+ action(cmd)
+};
+$('stop').onclick=()=>action('stop');$('pause').onclick=()=>action(info.paused?'resume':'pause');
+for(let id of ['folder','runs','find-librewolf'])$(id).onclick=()=>action(id);
+$('help').onclick=()=>$('guide').showModal();
+function pair(x){
+ let d=document.createElement('div');d.className='pair';
+ d.innerHTML='<textarea maxlength="350" aria-label="Customer message" placeholder="Customer message"></textarea><textarea maxlength="350" aria-label="Suggested reply" placeholder="Gujlish reply"></textarea><select aria-label="Use this example for"><option value=train>Train</option><option value=validate>Validate</option></select><button title="Remove pair">×</button>';
+ d.children[0].value=x.question||'';d.children[1].value=x.answer||'';d.children[2].value=x.split||'train';d.children[3].onclick=()=>d.remove();$('pairs').append(d)
+}
+$('examples').onclick=async()=>{
+ try{let d=await(await fetch('/data')).json();$('pairs').replaceChildren();d.forEach(pair);$('editMsg').textContent='';$('editor').showModal()}catch(e){notice('Could not load local examples. Check data/examples.json.')}
+};
+$('cancel').onclick=()=>$('editor').close();$('add').onclick=()=>{pair({});$('pairs').lastChild.children[0].focus()};
+$('save').onclick=async()=>{let items=Array.from($('pairs').children,d=>({question:d.children[0].value,answer:d.children[1].value,split:d.children[2].value}));if(await action('save',{items})){ $('editor').close();notice('Saved '+items.length+' pairs locally. A backup is in data.')}};
+function setPlay(v){playing=v;$('play').textContent=v?'Ⅱ Pause':'▶ Replay'}
+$('play').onclick=()=>{if(!rows.length)return;setPlay(!playing);if(playing){follow=false;if(idx>=rows.length-1)idx=0;held=rows[idx].step;update()}};
+$('seek').oninput=()=>{if(!rows.length)return;setPlay(false);follow=false;idx=+$('seek').value;held=rows[idx].step;update()};
+$('live').onclick=()=>{setPlay(false);follow=true;idx=rows.length-1;update()};
+function spin(v){orbit=v;$('spin').classList.toggle('on',v)}
+$('spin').onclick=()=>spin(!orbit);$('depth').oninput=$('density').oninput=draw;
+$('flow').onclick=()=>{fx=!fx;$('flow').classList.toggle('on',fx);draw()};
+$('focus').onclick=()=>{iso=!iso;$('focus').classList.toggle('on',iso);draw()};
+$('reset').onclick=()=>{angle=.68;tilt=-.64;zoom=1;$('depth').value=100;draw()};
+$('expand').onclick=()=>{let on=$('viewer').classList.toggle('full');$('expand').textContent=on?'Collapse':'Expand';draw()};
+onkeydown=e=>{if(e.key==='Escape'&&$('viewer').classList.contains('full'))$('expand').click()};
+let c=$('scan');
+c.onwheel=e=>{e.preventDefault();zoom=Math.max(.55,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));draw()};
+function nearest(e){let r=c.getBoundingClientRect(),best=16,id=-1;for(let p of points){let d=Math.hypot(p.x+r.left-e.clientX,p.y+r.top-e.clientY);if(d<best){best=d;id=p.i}}return id}
+c.onpointerdown=e=>{spin(false);hover=-1;drag=[e.clientX,e.clientY,angle,tilt];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(drag){angle=drag[2]+(e.clientX-drag[0])*.01;tilt=drag[3]+(e.clientY-drag[1])*.01;draw()}else{let old=hover;hover=nearest(e);if(old!==hover)draw()}};
+c.onpointerleave=()=>{hover=-1;draw()};
+c.onpointercancel=()=>drag=null;c.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){let hit=nearest(e);if(hit>=0)unit=hit;update()}drag=null};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){spin(false);$('flow').click()}
+let then=0,lastStep=0;
+function frame(t){
+ if(t-then>=48&&info?.power==='on'&&!gone&&!document.hidden&&!$('guide').open&&!$('editor').open){
+ let dt=Math.min(.12,(t-then)*.001);then=t;if(orbit)angle+=.13*dt;if(fx)clock+=dt;
+ if(playing&&rows.length&&t-lastStep>=(rows.length<=12?800:130)){lastStep=t;idx=Math.min(idx+1,rows.length-1);held=rows[idx].step;if(idx===rows.length-1)setPlay(false);update()}
+ else if(orbit||fx)draw()
+ }
+ requestAnimationFrame(frame)
+}
+window.onresize=()=>{if(rows.length)update();else idle()};requestAnimationFrame(frame);poll();setInterval(poll,650)
+</script>

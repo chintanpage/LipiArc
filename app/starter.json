@@ -1,0 +1,52 @@
+[
+  {
+    "question": "Chana dal na 5 kg na 2 packet joie.",
+    "answer": "Chana dal na 5 kg na 2 packet, barabar?",
+    "split": "train"
+  },
+  {
+    "question": "Kale savare 4 box cha mokaljo. 6 nahi.",
+    "answer": "Kale savare cha na 4 box mokalvana chhe, barabar?",
+    "split": "validate"
+  },
+  {
+    "question": "ખાંડ ૧૦ કિલો અને મીઠું ૨ કિલો જોઈએ.",
+    "answer": "10 kg khand ane 2 kg mithu, barabar?",
+    "split": "train"
+  },
+  {
+    "question": "Rice na 3 bag joiye, 10 ke 25 kg e pachhi kahish.",
+    "answer": "Rice ni darek bag 10 kg ni ke 25 kg ni rakhvi?",
+    "split": "train"
+  },
+  {
+    "question": "Same as last time, bas tel nahi.",
+    "answer": "Tel vagar kai vastuo ketla praman ma joie?",
+    "split": "train"
+  },
+  {
+    "question": "Send 2 cartons of mango juice and 3 bottles of lime juice.",
+    "answer": "Mango juice na 2 carton ane lime juice ni 3 bottle mokalvani chhe, barabar?",
+    "split": "train"
+  },
+  {
+    "question": "Haal order nathi. Jeera no rate su che?",
+    "answer": "Tamne jeera no ketla jaththa mate bhav joie chhe?",
+    "split": "train"
+  },
+  {
+    "question": "ગઈકાલનો order cancel કરજો, નવો ઓર્ડર નથી.",
+    "answer": "Gai kal na order no number mokalsho?",
+    "split": "train"
+  },
+  {
+    "question": "દૂધના 500 ml ના ૧૨ packet રાખજો. Pickup સાંજે 5 વાગે.",
+    "answer": "500 ml na 12 packet dudh, sanje 5 vage pickup, barabar?",
+    "split": "train"
+  },
+  {
+    "question": "Atta 5 mokaljo.",
+    "answer": "5 kg lot joie chhe ke 5 packet? Packet hoy to ketla kg na?",
+    "split": "validate"
+  }
+]
